@@ -79,7 +79,7 @@ h1 {
 }
 
 #calendar-year-input {
-    appearance: textfield;
+    appearance: none;
 }
 
 #year-list-toggle {
