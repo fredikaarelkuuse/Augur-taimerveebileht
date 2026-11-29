@@ -27,3 +27,24 @@ body.info-page h1 {
     border-radius: 6px;
     margin-top: 0;
 }
+
+body.photo-page header {
+    position: relative;
+    padding-top: 48px;
+}
+
+.photo-page .tagasi-nupp {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.photo-page .tagasi-nupp:hover,
+.photo-page .tagasi-nupp:focus-visible {
+    background-color: rgba(0, 0, 0, 0.9);
+}

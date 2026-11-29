@@ -1,10 +1,10 @@
 /**
-Kõik credit Geminile (vibecode final boss :D)
- * Arvutab gregooriuse kalendri lihavõttepüha (ülestõusmispüha) kuupäeva.
+ * Algse lahenduse au kuulub Geminile.
+ * Arvutab Gregoriuse kalendri ülestõusmispüha kuupäeva.
  * Kasutab Meeus/Jones/Butcheri algoritmi.
- * 
- * @param {number} year - Aasta number (nt 2026)
- * @returns {Date} Lihavõttepüha kuupäev (UTC)
+ *
+ * @param {number} year Aasta, näiteks 2026
+ * @returns {Date} Ülestõusmispüha kuupäev UTC ajavööndis
  */
 function getEasterDate(year) {
   const a = year % 19;
@@ -37,7 +37,7 @@ function addDays(date, days) {
 /**
  * Leiab Eesti liikuvad pühad ja tähtpäevad antud aastal.
  * 
- * @param {number} year 
+ * @param {number} year Aasta
  * @returns {Array<{ name: string, date: string, isOfficialPublicHoliday: boolean }>}
  */
 function getEstonianMovingHolidays(year) {
@@ -98,7 +98,9 @@ function getEstonianMovingHolidays(year) {
   }));
 }
 
+/* Lisab valitud aasta liikuvad tähtpäevad õigete kuude loenditesse. */
 function displayEstonianMovingHolidays(year) {
+  // Eemaldab eelmise aasta andmed, et need ei korduks.
   document.querySelectorAll('.moving-holidays').forEach(list => list.remove());
 
   const holidays = getEstonianMovingHolidays(year);
@@ -149,6 +151,7 @@ function lisaNädalaPäevadJaVabapäevaMärge(year) {
     november: 11,
     detsember: 12
   };
+  // Riigipühad, mis annavad töövaba päeva.
   const publicHolidayDates = new Set([
     `${year}-01-01`,
     `${year}-02-24`,
@@ -169,10 +172,32 @@ function lisaNädalaPäevadJaVabapäevaMärge(year) {
   });
   const datePattern = /(\d{1,2})\.\s*(jaanuar|veebruar|märts|aprill|mai|juuni|juuli|august|september|oktoober|november|detsember)/gi;
 
+  // Lisab iga kuu loendi kohale veergude pealkirjad.
+  document.querySelectorAll('details[data-month]').forEach(section => {
+    if (section.querySelector('.holiday-column-headings')) {
+      return;
+    }
+
+    const firstList = section.querySelector('ul');
+    if (!firstList) {
+      return;
+    }
+
+    const headings = document.createElement('div');
+    headings.className = 'holiday-column-headings';
+    ['Tähtpäev ja kuupäev', 'Nädalapäev', 'Kas on vaba päev?'].forEach(text => {
+      const heading = document.createElement('span');
+      heading.textContent = text;
+      headings.appendChild(heading);
+    });
+    firstList.before(headings);
+  });
+
   document.querySelectorAll('details[data-month] li').forEach(item => {
     const originalText = item.dataset.calendarText || item.textContent;
     item.dataset.calendarText = originalText;
 
+    // Liikuvatel tähtpäevadel on kuupäev juba lisatud; teised loetakse tekstist.
     const dates = item.dataset.date
       ? [item.dataset.date]
       : [...originalText.matchAll(datePattern)].map(match => {
@@ -192,7 +217,11 @@ function lisaNädalaPäevadJaVabapäevaMärge(year) {
       )}`;
       return dates.length > 1 ? `${dateLabel}: ${label}` : label;
     });
-    const isPublicHoliday = dates.some(date => publicHolidayDates.has(date));
+    const isDayOff = dates.some(date => {
+      const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+      // Nädalavahetus või riigipüha tähendab vaba päeva.
+      return publicHolidayDates.has(date) || weekday === 0 || weekday === 6;
+    });
     const holidayName = document.createElement('span');
     holidayName.className = 'holiday-name';
     holidayName.textContent = originalText;
@@ -203,9 +232,7 @@ function lisaNädalaPäevadJaVabapäevaMärge(year) {
 
     const status = document.createElement('span');
     status.className = 'holiday-status';
-    if (isPublicHoliday) {
-      status.textContent = 'Riigipüha – vaba päev';
-    }
+    status.textContent = isDayOff ? 'Jah' : 'Ei';
 
     item.replaceChildren(holidayName, weekday, status);
   });
@@ -222,9 +249,9 @@ function kuvaKalender(year) {
   lisaNädalaPäevadJaVabapäevaMärge(year);
 }
 
-// Mooduli eksport Node.js keskkonnas
+// Node.js-i ekspordi tugi.
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { getEasterDate, getEstonianMovingHolidays };
 }
 
-export { getEstonianMovingHolidays };
+export { getEstonianMovingHolidays, kuvaKalender };

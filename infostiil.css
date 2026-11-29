@@ -98,13 +98,16 @@ details.kuu[open] {
 }
 
 .kuu summary h2::after {
-    content: "+";
+    content: "›";
     color: lightgreen;
     font-weight: bold;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
 }
 
 .kuu[open] summary h2::after {
-    content: "−";
+    transform: rotate(90deg);
 }
 
 /* Pühade kaardid */

@@ -1,3 +1,7 @@
+// Kasutab kalendri kuupäevade uuendamiseks ühist arvutusloogikat.
+import { kuvaKalender } from './liikuvadkuupaevad.js';
+
+// Ootab lehe laadimist, enne kui hakkab selle elemente kasutama.
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
     const yearInput = document.getElementById('calendar-year-input');
@@ -10,7 +14,7 @@ if (typeof document !== 'undefined') {
       yearOptions instanceof HTMLSelectElement &&
       yearListToggle instanceof HTMLButtonElement
     ) {
-      /* Koostab valitud aasta ümber 100-aastase mineviku ja tuleviku valikuloendi. */
+      /* Loob valitud aasta ümber 100 aastat minevikku ja tulevikku katva loendi. */
       const uuendaAastaloendit = year => {
         const firstYear = Math.max(1000, year - 100);
         const lastYear = Math.min(9999, year + 100);
@@ -30,7 +34,7 @@ if (typeof document !== 'undefined') {
       uuendaAastaloendit(currentYear);
       kuvaKalender(currentYear);
 
-      /* Uuendab kalendri, kui sisestatud aasta on lubatud vahemikus. */
+      /* Uuendab kalendrit ainult lubatud aasta korral. */
       const uuendaKalendrit = () => {
         if (!yearInput.reportValidity()) {
           return;
@@ -41,7 +45,7 @@ if (typeof document !== 'undefined') {
         uuendaAastaloendit(year);
       };
 
-      /* Nihutab soovitusloendit sisestuse ajal koos aasta väärtusega. */
+      /* Sünkroonib aastate loendi sisestatud aastaga. */
       yearInput.addEventListener('input', () => {
         if (yearInput.value !== '' && yearInput.validity.valid) {
           uuendaAastaloendit(Number(yearInput.value));
@@ -54,7 +58,7 @@ if (typeof document !== 'undefined') {
         }
       });
 
-      /* Avab loendi alati nähtava, keritava valikumenüüna. */
+      /* Avab või sulgeb aastate valikuloendi. */
       yearListToggle.addEventListener('click', () => {
         const opening = yearOptions.hidden;
         yearOptions.hidden = !opening;
@@ -76,7 +80,7 @@ if (typeof document !== 'undefined') {
         yearListToggle.focus();
       });
 
-      /* Sulgeb loendi, kui kasutaja vajutab sellest väljapoole. */
+      /* Sulgeb loendi, kui kasutaja klõpsab sellest väljaspool. */
       document.addEventListener('click', event => {
         if (!event.target.closest('.year-picker') && !yearOptions.hidden) {
           yearOptions.hidden = true;
@@ -84,7 +88,7 @@ if (typeof document !== 'undefined') {
         }
       });
 
-      /* Sulgeb loendi Escape-klahviga ja tagastab fookuse avamisnupule. */
+      /* Sulgeb loendi Escape-klahviga ja taastab fookuse avamisnupule. */
       yearOptions.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
           yearOptions.hidden = true;
@@ -93,6 +97,7 @@ if (typeof document !== 'undefined') {
         }
       });
     } else {
+      /* Kui aastavaliku väljad puuduvad, kasuta jooksvat aastat. */
       kuvaKalender(currentYear);
     }
   });
