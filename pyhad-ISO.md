@@ -57,4 +57,4 @@
 12-24T00:00:00|jõulud
 12-26T00:00:00|tabanipäev ehk tehvanusepäev ehk tehvanipäev
 12-28T00:00:00|süütalastepäev
-12-31T00:00:00|näärid
+12-31T00:00:00|näärilaupäev
