@@ -9,26 +9,6 @@ body {
     font-family: times new roman, sans-serif;
 }
 
-.home-link {
-    display: inline-block;
-    color: white;
-    margin-bottom: 0.5rem;
-    text-decoration: none;
-    background-color: rgba(0, 0, 0, 0.7);
-    border: 2px solid white;
-    border-radius: 6px;
-    padding: 14px;
-
-
-
-
-}
-
-.home-link:hover,
-.home-link:focus-visible {
-    text-decoration: underline;
-}
-
 h1 { 
     color: lightgreen; ;
     text-align: center;

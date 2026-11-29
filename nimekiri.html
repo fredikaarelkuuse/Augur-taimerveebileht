@@ -12,16 +12,18 @@
         </head>
         <body class="photo-page">
             <div>
-                <a class="home-link" href="avaleht.html">&larr; tagasi avalehele</a>
-                <div id="calendar-year-form">
-                    <label for="calendar-year-input">Vali aasta:</label>
-                    <div class="year-picker">
-                        <input id="calendar-year-input" name="year" type="number" min="1000" max="9999" step="1" required>
-                        <button id="year-list-toggle" type="button" aria-label="Ava aastate loend" aria-expanded="false" aria-controls="calendar-year-options">▼</button>
-                        <select id="calendar-year-options" size="8" aria-label="Vali aasta loend" hidden></select>
+                <header>
+                    <a class="tagasi-nupp" href="avaleht.html">Tagasi avalehele →</a>
+                    <div id="calendar-year-form">
+                        <label for="calendar-year-input">Vali aasta:</label>
+                        <div class="year-picker">
+                            <input id="calendar-year-input" name="year" type="number" min="1000" max="9999" step="1" required>
+                            <button id="year-list-toggle" type="button" aria-label="Ava aastate loend" aria-expanded="false" aria-controls="calendar-year-options">▼</button>
+                            <select id="calendar-year-options" size="8" aria-label="Vali aasta loend" hidden></select>
+                        </div>
                     </div>
-                </div>
-                <h1>Eesti Rahvakalendri kuupäevad <span id="calendar-year"></span></h1>
+                    <h1>Eesti Rahvakalendri kuupäevad <span id="calendar-year"></span></h1>
+                </header>
         
                     <!-- Avatavad kuude kaupa järjestatud tähtpäevade loendid. -->
                         <details data-month="1" class="kuu">
@@ -126,6 +128,7 @@
                                 <li>Koletamispäev – 14. oktoober</li>
                                 <li>Midruskipäev – 26. oktoober (ka 31. oktoober)</li>
                                 <li>Simunapäev – 28. oktoober</li>
+                                <li>Halloween – 31. oktoober</li>
                             </ul>
                         </details>
                         <details data-month="11" class="kuu">
