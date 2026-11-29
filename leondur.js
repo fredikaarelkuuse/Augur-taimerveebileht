@@ -46,7 +46,7 @@ async function kaivitaloendur() {
     // jätab andmete puudumisel rea vahele
     if (!kuupaev || !pyha) continue;
 
-    // lisab failist loetud kuupäevale ka aasta (set aasta on ainus, mis muutub)
+    // lisab failist loetud kuupäevale ka aasta (sest aasta on ainus, mis muutub)
     taielik_kuupaev = see_aasta + "-" + kuupaev.trim();
     // muutuja taielik_kuupaev salvestatakse kuupäevana ja seejärel muudetakse millisekunditeks (getTime())
     lahim_pyha = new Date(taielik_kuupaev).getTime();
