@@ -5,7 +5,7 @@
   font-size: 4rem;
   color: lightgreen;
   margin-bottom: 50px;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 1);
+  text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.85);
 }
 
 /* taimeri stiil */
@@ -65,6 +65,7 @@
   border-radius: 15px;
   font-size: 2.5rem;
   text-decoration: none;
+  gap: 8px;
 }
 
 /* stiililisandid nuppude jaoks (hiir peal) */
