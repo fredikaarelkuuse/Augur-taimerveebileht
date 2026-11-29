@@ -1,114 +1,132 @@
 /* 
-Loenduri baaskood pärineb W3Schools õpetusest.
+Loenduri baaskood ja loogika põhimõtte pärineb W3Schools õpetusest.
 Pealkiri: "How to create a Countdown Timer"
 Allikas: https://www.w3schools.com/howto/howto_js_countdown.asp
+
+Täiendused ja kohandused tegi Fredi Kaarel Kuuse, tuginedes teemakohastele juhenditele ja vajadusel Google Geminile.
 */
+
+// impordib funktsiooni teisest failist liikuvate kuupäevade saamiseks
 import { getEstonianMovingHolidays } from './liikuvadkuupaevad.js';
 
+// programmi põhifunktsioon
 async function kaivitaloendur() {
 
-  // Mis aasta praegu on
+  // salvestab muutujasse praeguse aasta
   let see_aasta = new Date().getFullYear();
 
+  // erinevate algväärtuste defineerimine
   let taielik_kuupaev = null;
   let lahim_pyha = null;
   let nimi = null;
-  let suur_esitaht = null;
-  let toimub_täna = "Täna ei toimu ühtegi püha";
+  let toimub_tana = "Täna ei toimu ühtegi püha";
 
-  // Kutsume välja teise funktsiooni koodi selle aasta andmetega
+  // salvestab liikuvate pühade hulga muutujasse, andes funktsioonile parameetriks selle aasta
   let liikuvad = getEstonianMovingHolidays(see_aasta);
   
-  // Mis kuupäev praegu on
+  // leiab tänase kuupäeva
   let praegu = new Date();
 
-  // Loen failist andmed
+  // loeb failist andmed ja ootab tulemuse ära
   let promise = await fetch("pyhad-ISO.md");
   let tekst = await promise.text();
 
+  // teeb teksti ridadeks lahti ("\n" on reavahetus)
   let read = tekst
-    // Teeb teksti ridadeks lahti
     .split("\n");
 
-  // Käib iga rea läbi, kus on uus püha ja kuupäev
+  // käib iga rea läbi, kus on uus püha ja kuupäev
   for (let rida of read) {
-    if (!rida.trim()) continue; // Jätab tühjad read vahele
+    // jätab tühjad read vahele
+    if (!rida.trim()) continue;
 
-    // Teeb rea pooleks ja eraldab nime ja kuupäeva
+    // teeb rea pooleks ja eraldab nime ja kuupäeva
     let [kuupaev, pyha] = rida.split("|");
+
+    // jätab andmete puudumisel rea vahele
     if (!kuupaev || !pyha) continue;
 
-    // Lisab kuupäevale ka aasta, et see oleks täielik
+    // lisab failist loetud kuupäevale ka aasta (set aasta on ainus, mis muutub)
     taielik_kuupaev = see_aasta + "-" + kuupaev.trim();
+    // muutuja taielik_kuupaev salvestatakse kuupäevana ja seejärel muudetakse millisekunditeks (getTime())
     lahim_pyha = new Date(taielik_kuupaev).getTime();
-    // Võimaldab selle hiljem välja kutsuda
-    console.log(taielik_kuupaev, pyha);
     
-    // Kui püha algusest on möödas vähem kui 24h (86400000ms), siis on see täna
+    // kui püha algusest on möödas vähem kui 24h (86400000ms), siis tuleb kuvada, et see on täna
     if ((lahim_pyha - praegu) > -86400000 && (lahim_pyha - praegu) <= 0) {
-      toimub_täna = pyha.trim();
-      document.getElementById("toimuvpyha").innerHTML = `Täna on ${toimub_täna}`;
+      toimub_tana = pyha.trim();
+      // kuvab tänase püha nime veebilehele elemendis, mille id on "toimuvpyha"
+      document.getElementById("toimuvpyha").innerHTML = `Täna on ${toimub_tana}`;
     }
-    // Kui lähim püha ei ole minevikus, lõhutakse tsükkel
+
+    // kui lähim püha ei ole minevikus (leidsime esimese püha mis läheneb), lõhutakse tsükkel
     if (lahim_pyha > praegu) {
-      // https://www.freecodecamp.org/news/javascript-capitalize-first-letter-of-word/
       nimi = pyha.trim();
-      suur_esitaht = nimi.charAt(0).toUpperCase() + nimi.slice(1);
       break;
     }
   }
 
-  // Vaatame tsüklis kõik liikuvad pühad läbi
-  // Kui liikuv püha jääb tänase kuupäeva ja seni läheneva püha vahele, siis lähenev püha vahetub
-  for (let pyha of liikuvad) {
-    let liikuva_aeg = new Date(`${pyha.date}T00:00:00`).getTime();
+  // kui ühtegi tulevast püha sel aastal enam pole (kõik on minevikus), võtame järgmise aasta esimese püha
+  if (lahim_pyha <= praegu) {
+    // lähimaks pühaks saab järgmise aata esimene jaanuar (see_aasta + 1)
+    lahim_pyha = new Date(`${see_aasta + 1}-01-01T00:00:00`).getTime();
+    nimi = "näärid";
+  }
 
-    // Kontrollime, kas mõni liikuv püha toimub just täna
-    if ((liikuva_aeg - praegu.getTime()) > -86400000 && (liikuva_aeg - praegu.getTime()) <= 0) {
-      toimub_täna = pyha.name;
-      document.getElementById("toimuvpyha").innerHTML = `Täna on ${toimub_täna}`;
+  // pärast fikseeritud pühade läbi käimist tuleb vaadata üle liikuvad pühad
+  for (let pyha of liikuvad) {
+    // salvestab muutujasse konkreetse liikuva püha aja millisekundites
+    let liikuv_pyha = new Date(`${pyha.date}T00:00:00`).getTime();
+
+    // kontrollime, kas mõni liikuv püha toimub just täna (sama kood mis enne)
+    if ((liikuv_pyha - praegu) > -86400000 && (liikuv_pyha - praegu) <= 0) {
+      toimub_tana = pyha.name;
+      document.getElementById("toimuvpyha").innerHTML = `Täna on ${toimub_tana}`;
     }
 
-    if (liikuva_aeg > praegu.getTime() && liikuva_aeg < lahim_pyha) {
-      lahim_pyha = liikuva_aeg;
-      suur_esitaht = pyha.name;
+    // kui liikuv püha jääb tänase kuupäeva ja seni läheneva püha vahele, siis lähenev püha peab vahetuma
+    if (liikuv_pyha > praegu && liikuv_pyha < lahim_pyha) {
+      lahim_pyha = liikuv_pyha;
+      // liikuvad pühad on väljakutsutud funktsioonis suure esitähega 
+      toimub_tana = pyha.name.charAt(0).toLowerCase() + pyha.name.slice(1);
     }
   }
   
-  document.getElementById("pyhanimi").innerHTML = suur_esitaht;
+  // kuvab läheneva püha veebilehel
+  document.getElementById("pyhanimi").innerHTML = `Läheneb ${nimi}`;
 
-  // Kui täna toimub püha, suunab nupp tänase püha juurde, muidu järgmise läheneva püha juurde
-  const lingiPyha = toimub_täna !== "Täna ei toimu ühtegi püha" ? toimub_täna : suur_esitaht;
+  // kui täna toimub püha, suunab nupp tänase püha juurde, muidu järgmise läheneva püha juurde
+  const lingiPyha = toimub_tana !== "Täna ei toimu ühtegi püha" ? toimub_tana : nimi;
   const kommeteLink = document.getElementById("kommete-link");
   if (kommeteLink && lingiPyha) {
     kommeteLink.href = `infoleht.html?pyha=${encodeURIComponent(lingiPyha)}`;
   }
 
-  // Värskendab kella iga natukese aja tagant
+  // käivitab taimeri, mis värskendab kella iga natukese aja tagant (250ms)
   let x = setInterval(function() {
     
-    // Värskendab pidevalt aega
+    // värskendab pidevalt tänast aega
     praegu = new Date();
-    // Vaatab palju aega selle pühani on
+    // vaatab palju aega selle pühani on (ms)
     let vahe = lahim_pyha - praegu;
-    // Kui püha on käes jooksutab põhi funktsiooni uuesti
+    // kui püha on käes jooksutab põhi funktsiooni uuesti ning lahkub tsüklist
     if (vahe < 0) {
       clearInterval(x);
       kaivitaloendur();
+      return;
     }
       
-    // Arvutused päevad, tundide, minutite ja sekundite jaoks
-    let days = Math.floor(vahe / (1000 * 60 * 60 * 24));
-    let hours = Math.floor((vahe % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    let minutes = Math.floor((vahe % (1000 * 60 * 60)) / (1000 * 60));
-    let seconds = Math.floor((vahe % (1000 * 60)) / 1000);
+    // arvutused päevad, tundide, minutite ja sekundite jaoks (ms teisendused)
+    let paev = Math.floor(vahe / (1000 * 60 * 60 * 24));
+    let tund = Math.floor((vahe % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    let minut = Math.floor((vahe % (1000 * 60 * 60)) / (1000 * 60));
+    let sekund = Math.floor((vahe % (1000 * 60)) / 1000);
       
-    // Väljastab elemendid
-    document.getElementById("paev").innerHTML = days;
-    document.getElementById("tund").innerHTML = hours;
-    document.getElementById("minut").innerHTML = minutes;
-    document.getElementById("sekund").innerHTML = seconds;
+    // kuvab avalehel vastavalt id-le andmed
+    document.getElementById("paev").innerHTML = paev;
+    document.getElementById("tund").innerHTML = tund;
+    document.getElementById("minut").innerHTML = minut;
+    document.getElementById("sekund").innerHTML = sekund;
 
-  }, 37); //Taimeri väärtust tuleb vb muuta
+  }, 250);
 }
 kaivitaloendur();
