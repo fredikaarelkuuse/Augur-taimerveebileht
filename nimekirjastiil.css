@@ -1,12 +1,17 @@
 /* Lehe taust ja põhitekst. */
-body { 
-    background-image: url("https://upload.wikimedia.org/wikipedia/commons/f/f3/Estonian_Open_Air_Museum.001.JPG?utm_source=et.wikipedia.org&utm_campaign=index&utm_content=original");  
+body.nimekiri-page {
+    background-image: url("talu.JPG");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
     background-attachment: fixed;
     color: white;
     font-family: times new roman, sans-serif;
+}
+
+body.nimekiri-page .tagasi-nupp {
+    left: 0;
+    right: auto;
 }
 
 h1 { 
