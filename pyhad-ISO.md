@@ -1,7 +1,7 @@
 01-01T00:00:00|näärid
 01-06T00:00:00|kolmekuningapäev
 01-07T00:00:00|nuudipäev ehk kanutipäev
-01-13T00:00:00|nuudipäev ehk kanutipäev (alternatiiv)
+01-13T00:00:00|nuudipäev ehk kanutipäev
 01-14T00:00:00|taliharjapäev
 01-17T00:00:00|tõnisepäev
 01-25T00:00:00|paavlipäev
@@ -12,9 +12,9 @@
 03-01T00:00:00|jevdokiapäev
 03-09T00:00:00|sorokasveet ehk tsirgupäev
 03-12T00:00:00|korjusepäev
-03-17T00:00:00|alekseipäev / patrikupäev / käädripäev ehk ussiliikumise päev; püha Gertrudi mälestuspäev
+03-17T00:00:00|alekseipäev / patrikupäev / käädripäev ehk ussiliikumise päev / püha Gertrudi mälestuspäev
 03-21T00:00:00|pendipäev
-03-25T00:00:00|maarjapäev ehk paastumaarjapäev, ka marjapunapäev
+03-25T00:00:00|maarjapäev ehk paastumaarjapäev
 04-01T00:00:00|aprillipäev ehk naljapäev / karjalaskepäev
 04-14T00:00:00|künnipäev
 04-23T00:00:00|jüripäev
@@ -46,7 +46,7 @@
 10-14T00:00:00|kolletamispäev
 10-26T00:00:00|midruskipäev
 10-28T00:00:00|simunapäev
-10-31T00:00:00|midruskipäev (alternatiiv)
+10-31T00:00:00|halloween
 11-02T00:00:00|hingedepäev
 11-10T00:00:00|mardipäev
 11-25T00:00:00|kadripäev
@@ -57,4 +57,4 @@
 12-24T00:00:00|jõulud
 12-26T00:00:00|tabanipäev ehk tehvanusepäev ehk tehvanipäev
 12-28T00:00:00|süütalastepäev
-12-31T00:00:00|näärid
+12-31T00:00:00|näärilaupäev

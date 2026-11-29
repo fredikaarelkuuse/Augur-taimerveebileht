@@ -1,5 +1,4 @@
-### Siia tuleb pühade nimekiri: (liikuvad pühad on eemal hetkel)
-
+### Siin on pühad, mida taimer tuvastab
 Liikuvad pühad:
 Vastlapäev
 Palmipuudepüha
@@ -101,6 +100,7 @@ Oktoober
     14. oktoober – kolletamispäev
     26. oktoober (ka 31. oktoober) – midruskipäev
     28. oktoober – simunapäev
+    31. oktoober - halloween
 
 November
 
