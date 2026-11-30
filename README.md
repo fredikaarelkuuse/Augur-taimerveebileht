@@ -6,5 +6,7 @@ Veebilehe on koostanud Fredi Kaarel Kuuse, Rasmus Zirel ja Rauno Jonas Küngas.
 Tööjaotus tiimisiseselt on:
 
 Avaleht - Fredi
+
 Infoleht - Rasmus
+
 Nimekirjaleht - Rauno
