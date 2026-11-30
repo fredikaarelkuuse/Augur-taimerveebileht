@@ -1,3 +1,4 @@
+/*Autor on Rasmus Zirel */
 /* Arvutab etteantud aasta lihavõttepüha kuupäeva */
 function getEasterDate(year) {
   const a = year % 19;
