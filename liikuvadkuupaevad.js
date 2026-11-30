@@ -55,17 +55,17 @@ function getEstonianMovingHolidays(year) {
       isOfficialPublicHoliday: false
     },
     {
-      name: 'Suur Neljapäev',
+      name: 'Suur neljapäev',
       date: addDays(easter, -3),
       isOfficialPublicHoliday: false
     },
     {
-      name: 'Suur Reede',
+      name: 'Suur reede',
       date: addDays(easter, -2),
       isOfficialPublicHoliday: true
     },
     {
-      name: 'Vaikne Laupäev',
+      name: 'Vaikne laupäev',
       date: addDays(easter, -1),
       isOfficialPublicHoliday: false
     },

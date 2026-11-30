@@ -44,7 +44,7 @@ body.photo-page header {
     text-decoration: none;
 }
 
-.photo-page .tagasi-nupp:hover,
-.photo-page .tagasi-nupp:focus-visible {
-    background-color: rgba(0, 0, 0, 0.9);
+.photo-page .tagasi-nupp,.edasi-nupp:hover,
+.photo-page .tagasi-nupp,.edasi-nupp:focus-visible {
+    background-color: rgba(70, 70, 70, 0.9);
 }

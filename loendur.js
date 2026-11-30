@@ -1,5 +1,6 @@
-/* 
-Loenduri baaskood ja loogika põhimõtte pärineb W3Schools õpetusest.
+/*
+Loenduri eesmärk on leida lähenev püha, kuvada see ning palju aega selleni veel jäänud on 
+Baaskood või loogika põhimõtte pärineb W3Schools õpetusest.
 Pealkiri: "How to create a Countdown Timer"
 Allikas: https://www.w3schools.com/howto/howto_js_countdown.asp
 
@@ -67,7 +68,7 @@ async function kaivitaloendur() {
 
   // kui ühtegi tulevast püha sel aastal enam pole (kõik on minevikus), võtame järgmise aasta esimese püha
   if (lahim_pyha <= praegu) {
-    // lähimaks pühaks saab järgmise aata esimene jaanuar (see_aasta + 1)
+    // lähimaks pühaks saab järgmise aasta esimene jaanuar (see_aasta + 1)
     lahim_pyha = new Date(`${see_aasta + 1}-01-01T00:00:00`).getTime();
     nimi = "näärid";
   }
@@ -79,7 +80,7 @@ async function kaivitaloendur() {
 
     // kontrollime, kas mõni liikuv püha toimub just täna (sama kood mis enne)
     if ((liikuv_pyha - praegu) > -86400000 && (liikuv_pyha - praegu) <= 0) {
-      toimub_tana = pyha.name;
+      toimub_tana = pyha.name.charAt(0).toLowerCase() + pyha.name.slice(1);
       document.getElementById("toimuvpyha").innerHTML = `Täna on ${toimub_tana}`;
     }
 
@@ -87,7 +88,7 @@ async function kaivitaloendur() {
     if (liikuv_pyha > praegu && liikuv_pyha < lahim_pyha) {
       lahim_pyha = liikuv_pyha;
       // liikuvad pühad on väljakutsutud funktsioonis suure esitähega 
-      toimub_tana = pyha.name.charAt(0).toLowerCase() + pyha.name.slice(1);
+      nimi = pyha.name.charAt(0).toLowerCase() + pyha.name.slice(1);
     }
   }
   
@@ -108,7 +109,7 @@ async function kaivitaloendur() {
     praegu = new Date();
     // vaatab palju aega selle pühani on (ms)
     let vahe = lahim_pyha - praegu;
-    // kui püha on käes jooksutab põhi funktsiooni uuesti ning lahkub tsüklist
+    // kui püha on käes jooksutab põhifunktsiooni uuesti ning lahkub tsüklist
     if (vahe < 0) {
       clearInterval(x);
       kaivitaloendur();

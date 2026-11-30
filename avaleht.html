@@ -1,53 +1,56 @@
 <!DOCTYPE html>
 <html lang="et">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Pühadetaimer</title>
-        <link rel="stylesheet" href="common.css">
-        <link rel="stylesheet" href="avalehtstiil.css">
-        <script type="module" src="loendur.js"></script>
-    </head>
 
-     <body class="photo-page">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pühadetaimer</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="avalehtstiil.css">
+    <script type="module" src="loendur.js"></script>
+</head>
 
-        <div class="nupud">
-            <a href="infoleht.html" id="kommete-link" class="nupp">
-                <span>←</span>
-                <span>Kombed ja tavad</span>
-            </a>
-            <a href="nimekiri.html" class="nupp">
-                <span>Kalender</span>
-                <span>→</span>
-            </a>
+<body class="photo-page">
+
+    <div class="nupud">
+        <a href="infoleht.html" id="kommete-link" class="edasi-nupp">
+            <span>←</span>
+            <span>Kombed ja tavad</span>
+        </a>
+        <a href="nimekiri.html" class="edasi-nupp">
+            <span>Kalender</span>
+            <span>→</span>
+        </a>
+    </div>
+
+    <h1 id="pyhanimi">--</h1>
+
+    <div class="taimer">
+
+        <div class="kast">
+            <span id="paev" class="number">--</span>
+            <span class="silt">päev</span>
         </div>
 
-        <h1 id="pyhanimi"></h1>
+        <div class="kast">
+            <span id="tund" class="number">--</span>
+            <span class="silt">tund</span>
+        </div>
 
-         <div class="taimer">
+        <div class="kast">
+            <span id="minut" class="number">--</span>
+            <span class="silt">minut</span>
+        </div>
 
-            <div class="kast">
-                <span id="paev" class="number">--</span>
-                <span class="silt">päev</span>
-            </div>
+        <div class="kast">
+            <span id="sekund" class="number">--</span>
+            <span class="silt">sekund</span>
+        </div>
 
-            <div class="kast">
-                <span id="tund" class="number">--</span>
-                <span class="silt">tund</span>
-            </div>
+    </div>
 
-            <div class="kast">
-                <span id="minut" class="number">--</span>
-                <span class="silt">minut</span>
-            </div>
+    <h1 id="toimuvpyha">--</h1>
 
-            <div class="kast">
-                <span id="sekund" class="number">--</span>
-                <span class="silt">sekund</span>
-            </div>
-
-         </div>
-        <h1 id="toimuvpyha"></h1>
-     </body>
+</body>
 
 </html>

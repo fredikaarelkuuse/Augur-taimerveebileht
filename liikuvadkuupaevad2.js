@@ -46,17 +46,17 @@ function getEstonianMovingHolidays(year) {
       date: addDays(easter, -7)
     },
     {
-      name: 'Suur Neljapäev',
+      name: 'Suur neljapäev',
       description: 'Vaikse nädala neljapäev, ettevalmistusaeg ja puhtuse loomise päev enne lihavõtteid.',
       date: addDays(easter, -3)
     },
     {
-      name: 'Suur Reede',
+      name: 'Suur reede',
       description: 'Vaikne ja tõsine kiriklik püha enne lihavõtteid. Sel päeval pidi valitsema rahu, mürarikkad tööd ja pidustused olid keelatud.',
       date: addDays(easter, -2)
     },
     {
-      name: 'Vaikne Laupäev',
+      name: 'Vaikne laupäev',
       description: 'Lihavõttepühade eelne vaikne päev, mil valmistuti pühade tähistamiseks.',
       date: addDays(easter, -1)
     },

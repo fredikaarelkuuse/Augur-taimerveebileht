@@ -24,6 +24,7 @@
 05-18T00:00:00|eerikupäev
 05-25T00:00:00|urbanipäev
 06-15T00:00:00|viidipäev
+06-23T00:00:00|võidupüha
 06-24T00:00:00|jaanipäev
 06-27T00:00:00|seitsmemagajapäev
 06-29T00:00:00|suvine peetripäev
