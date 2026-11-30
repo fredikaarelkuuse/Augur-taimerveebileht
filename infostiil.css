@@ -1,10 +1,10 @@
 /* Üldine taust ja tüpograafia */
 body { 
-    background-image: url("https://upload.wikimedia.org/wikipedia/commons/f/f3/Estonian_Open_Air_Museum.001.JPG?utm_source=et.wikipedia.org&utm_campaign=index&utm_content=original");  
+    background-image: url("talu.JPG");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    background-attachment: fixed;
+    background-attachment: fixed; /* Taust püsib kerimisel paigal */
     color: white;
     font-family: 'Times New Roman', Times, serif;
     margin: 0;
@@ -23,7 +23,7 @@ h1 {
 
 header {
     position: relative;
-    padding-top: 48px;
+    padding-top: 48px; /* Ruum tagasi-nupu jaoks */
 }
 
 .tagasi-nupp {
@@ -45,11 +45,12 @@ header {
 /* Põhisisu ja esiletõstetud püha */
 main {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr); /* 3 veergu */
     gap: 20px;
     align-items: start;
 }
 
+/* Lähima/esiletõstetud püha kast üle kogu laiuse */
 #esiletostetud-pyha {
     grid-column: 1 / -1;
     max-width: 600px;
@@ -75,13 +76,14 @@ details.kuu {
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+/* Avatud kuu venib üle kõigi veergude */
 details.kuu[open] {
     grid-column: 1 / -1;
 }
 
 .kuu summary {
     cursor: pointer;
-    list-style: none;
+    list-style: none; /* Peidab vaikimisi noole */
 }
 
 .kuu h2 {
@@ -97,6 +99,7 @@ details.kuu[open] {
     font-size: 1.2rem;
 }
 
+/* +/- ikoonid rippmenüü oleku näitamiseks */
 .kuu summary h2::after {
     content: "+";
     color: lightgreen;
@@ -121,7 +124,7 @@ details.kuu[open] {
     border-radius: 6px;
     padding: 12px;
     width: 280px;
-    flex-grow: 1;
+    flex-grow: 1; /* Kaardid täidavad rea ühtlaselt */
     box-sizing: border-box;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
     color: #ffffff;
@@ -151,13 +154,13 @@ details.kuu[open] {
 /* Mobiili- ja tahvlivaade */
 @media (max-width: 1024px) {
     main {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr); /* Tahvlis 2 veergu */
     }
 }
 
 @media (max-width: 650px) {
     main {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* Telefonis 1 veerg */
     }
     
     .pühad {

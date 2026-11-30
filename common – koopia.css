@@ -1,0 +1,50 @@
+* {
+    box-sizing: border-box;
+}
+
+/* tausta foto ja lehtede ühised põhistiilid. */
+body.photo-page {
+    background-image: url("talu.JPG");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+/* Infolehe pealkirja ühine välimus. */
+body.info-page h1 {
+    color: lightgreen;
+    background-color: rgba(169, 169, 169, 0.5);
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 0;
+}
+
+body.photo-page header {
+    position: relative;
+    padding-top: 48px;
+}
+
+.photo-page .tagasi-nupp {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.photo-page .tagasi-nupp,.edasi-nupp:hover,
+.photo-page .tagasi-nupp,.edasi-nupp:focus-visible {
+    background-color: rgba(70, 70, 70, 0.9);
+}
