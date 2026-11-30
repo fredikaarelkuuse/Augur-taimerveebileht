@@ -1,4 +1,5 @@
 // Kasutab kalendri kuupäevade uuendamiseks ühist arvutusloogikat.
+// Promptinud Rauno, funktsionaalsus selleks, et valida aastaid nimekirja lehel. 
 import { kuvaKalender } from './liikuvadkuupaevad.js';
 
 // Ootab lehe laadimist, enne kui hakkab selle elemente kasutama.
