@@ -62,6 +62,7 @@ Juuni
 
     Jaanikuu
     15. juuni – viidipäev
+    23. juuni – võidupüha
     24. juuni – jaanipäev
     27. juuni – seitsmemagajapäev
     29. juuni – suvine peetripäev
