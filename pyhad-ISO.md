@@ -52,7 +52,7 @@
 11-10T00:00:00|mardipäev
 11-25T00:00:00|kadripäev
 11-30T00:00:00|andresepäev
-12-06T00:00:00|nigulapäev
+12-06T00:00:00|talvine nigulapäev
 12-13T00:00:00|luutsipäev
 12-21T00:00:00|toomapäev
 12-24T00:00:00|jõulud
