@@ -5,8 +5,10 @@ Veebilehe on koostanud Fredi Kaarel Kuuse, Rasmus Zirel ja Rauno Jonas Küngas.
 
 Tööjaotus tiimisiseselt on:
 
-Avaleht - Fredi
+Avaleht (mis püha on või läheneb ja kaugel see on) - Fredi
 
-Infoleht - Rasmus
+Infoleht (info püha kommete kohta)- Rasmus
 
-Nimekirjaleht - Rauno
+Nimekirjaleht (nimekiri pühade kuupäevadest) - Rauno
+
+Igal lehel on oma HTML, javascript ja CSS
