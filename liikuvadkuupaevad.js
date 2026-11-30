@@ -1,5 +1,5 @@
 /**
- * Algse lahenduse au kuulub Geminile.
+ * Algse lahenduse au kuulub Geminile, edasine lahendus on copilot. Promptinud: Rauno Jonas Küngas
  * Arvutab Gregoriuse kalendri ülestõusmispüha kuupäeva.
  * Kasutab Meeus/Jones/Butcheri algoritmi.
  *
