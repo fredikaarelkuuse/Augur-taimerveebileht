@@ -5,8 +5,10 @@ Veebilehe on koostanud Fredi Kaarel Kuuse, Rasmus Zirel ja Rauno Jonas Küngas.
 
 Tööjaotus tiimisiseselt on:
 
-Avaleht (mis püha on või läheneb ja kaugel see on) - Fredi
+Avaleht (mis püha on või läheneb ja kaugel see on) - Fredi (tööbranch FKK)
 
-Infoleht (info püha kommete kohta) - Rasmus
+Infoleht (info püha kommete kohta) - Rasmus (tööbranch RZ)
 
-Nimekirjaleht (nimekiri pühade kuupäevadest) - Rauno
+Nimekirjaleht (nimekiri pühade kuupäevadest) - Rauno (tööbranch Rj)
+
+Igal lehel on oma javascript ja css failid. Ühised css omadused on failis "common.css".
