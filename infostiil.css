@@ -1,6 +1,6 @@
 /* Üldine taust ja tüpograafia */
 body { 
-    background-image: url("talu.JPG");
+    background-image: url("talu.JPG"); 
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -12,34 +12,35 @@ body {
 }
 
 /* Päis ja tagasi-nupp */
-h1 {
-    color: #4fff72;
-    text-align: center;
-    background-color: rgba(0, 0, 0, 0.7);
-    padding: 15px;
-    border-radius: 6px;
-    margin-top: 0;
-}
-
 header {
     position: relative;
     padding-top: 48px; /* Ruum tagasi-nupu jaoks */
+}
+
+h1 { 
+    color: #4fff72 !important;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.7) !important; /* Sama tume taust mis kuude kastidel */
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 0;
 }
 
 .tagasi-nupp {
     position: absolute;
     top: 0;
     right: 0;
-    color: white;
-    background-color: rgba(0, 0, 0, 0.7);
-    padding: 10px;
+    color: white !important;
+    background-color: black !important; /* Must taust */
+    padding: 10px 15px;
     border-radius: 6px;
     text-decoration: none;
+    transition: background-color 0.2s ease;
 }
 
 .tagasi-nupp:hover,
 .tagasi-nupp:focus-visible {
-    background-color: rgba(0, 0, 0, 0.9);
+    background-color: rgba(128, 128, 128, 0.9) !important; /* Halliks hiirega peale liikudes */
 }
 
 /* Põhisisu ja esiletõstetud püha */
@@ -99,15 +100,18 @@ details.kuu[open] {
     font-size: 1.2rem;
 }
 
-/* +/- ikoonid rippmenüü oleku näitamiseks */
+/* Noole ikoon rippmenüü oleku näitamiseks */
 .kuu summary h2::after {
-    content: "+";
+    content: "›";
     color: lightgreen;
     font-weight: bold;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
 }
 
 .kuu[open] summary h2::after {
-    content: "−";
+    transform: rotate(90deg);
 }
 
 /* Pühade kaardid */

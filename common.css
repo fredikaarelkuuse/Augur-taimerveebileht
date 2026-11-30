@@ -2,9 +2,9 @@
     box-sizing: border-box;
 }
 
-/* Foto taustaga lehtede ühised põhistiilid. */
+/* tausta foto ja lehtede ühised põhistiilid. */
 body.photo-page {
-    background-image: url("https://upload.wikimedia.org/wikipedia/commons/f/f3/Estonian_Open_Air_Museum.001.JPG?utm_source=et.wikipedia.org&utm_campaign=index&utm_content=original");
+    background-image: url("talu.JPG");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -26,4 +26,25 @@ body.info-page h1 {
     padding: 15px;
     border-radius: 6px;
     margin-top: 0;
+}
+
+body.photo-page header {
+    position: relative;
+    padding-top: 48px;
+}
+
+.photo-page .tagasi-nupp {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.photo-page .tagasi-nupp,.edasi-nupp:hover,
+.photo-page .tagasi-nupp,.edasi-nupp:focus-visible {
+    background-color: rgba(70, 70, 70, 0.9);
 }

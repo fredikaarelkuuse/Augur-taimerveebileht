@@ -1,5 +1,6 @@
-body { 
-    background-image: url("https://upload.wikimedia.org/wikipedia/commons/f/f3/Estonian_Open_Air_Museum.001.JPG?utm_source=et.wikipedia.org&utm_campaign=index&utm_content=original");  
+/* Lehe taust ja põhitekst. */
+body.nimekiri-page {
+    background-image: url("talu.JPG");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -8,24 +9,16 @@ body {
     font-family: times new roman, sans-serif;
 }
 
-.home-link {
-    display: inline-block;
-    color: white;
-    margin-bottom: 0.5rem;
-    text-decoration: none;
+body.nimekiri-page .tagasi-nupp {
+    left: 0;
+    right: auto;
+    font-family: Arial, sans-serif;
     background-color: rgba(0, 0, 0, 0.7);
-    border: 2px solid white;
-    border-radius: 6px;
-    padding: 14px;
-
-
-
-
 }
 
-.home-link:hover,
-.home-link:focus-visible {
-    text-decoration: underline;
+body.nimekiri-page .tagasi-nupp:hover,
+body.nimekiri-page .tagasi-nupp:focus-visible {
+    background-color: rgba(100, 100, 100, 0.9);
 }
 
 h1 { 
@@ -40,6 +33,7 @@ h1 {
     font-family: times new roman, sans-serif;
 }
 
+/* Aasta valimise vorm ja selle paigutus. */
 #calendar-year-form {
     display: flex;
     justify-content: center;
@@ -76,15 +70,8 @@ h1 {
     width: 8rem;
 }
 
-#calendar-year-input::-webkit-inner-spin-button,
-#calendar-year-input::-webkit-outer-spin-button {
-    appearance: none;
-    margin: 0;
-}
-
 #calendar-year-input {
-    appearance: textfield;
-    -moz-appearance: textfield;
+    appearance: none;
 }
 
 #year-list-toggle {
@@ -107,6 +94,7 @@ h1 {
     display: none;
 }
 
+/* Avatavad kuude sektsioonid ja nooled. */
 .kuu {
     border: 5px solid white;
     padding: 1%;
@@ -119,37 +107,39 @@ h1 {
 
 summary {
     cursor: pointer;
-    list-style: none; /* Removes default arrow indicator */
+    list-style: none; /* Peidab brauseri vaikimisi noole. */
     font-family: times new roman, sans-serif;
 }
 
-h3 {
+h2 {
     color: lightgreen;;
     padding: 10px 15px;
     border-left: 5px solid lightgreen;
     font-family: times new roman, sans-serif;
+    font-size: 1.17em;
+    margin-block: 1em;
 }
 
-.kuu summary h3 {
+.kuu summary h2 {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.kuu summary h3::after {
-    content: "›";
+.kuu summary h2::after {
+    content: ">";
     margin-left: 0.75rem;
     font-size: 1.5rem;
     line-height: 1;
     transition: transform 0.2s ease;
 }
 
-.kuu[open] summary h3::after {
+.kuu[open] summary h2::after {
     transform: rotate(90deg);
 }
 
 ul {
-    list-style-type: none; /* Removes default bullets */
+    list-style-type: none; /* Peidab loendi vaikimisi täpid. */
     padding: 0;
     font-family: times new roman, sans-serif;
 }
@@ -167,14 +157,31 @@ li {
     font-family: times new roman, sans-serif;
 }
 
+.holiday-column-headings {
+    /* Pealkirjad joondatakse tähtpäevade kolme veeruga. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(6rem, 8rem) minmax(9rem, 12rem);
+    align-items: end;
+    gap: 1rem;
+    padding: 10px 15px;
+    color: lightgreen;
+    font-weight: bold;
+    font-family: times new roman, sans-serif;
+}
+
 .holiday-status {
     font-weight: bold;
 }
 
+/* Kitsal ekraanil mahutatakse veerud väiksemasse laiusesse. */
 @media (max-width: 480px) {
-    li {
+    li,
+    .holiday-column-headings {
         grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 7rem) minmax(7rem, 8rem);
         gap: 0.5rem;
+    }
+
+    li {
         padding: 8px;
     }
 }
