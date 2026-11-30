@@ -6,7 +6,7 @@ body.nimekiri-page {
     background-position: center;
     background-attachment: fixed;
     color: white;
-    font-family: times new roman, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 body.nimekiri-page .tagasi-nupp {
@@ -30,7 +30,7 @@ h1 {
     background-color: rgba(0, 0, 0, 0.7);
     border: 2px solid white;
     border-radius: 6px;
-    font-family: times new roman, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 /* Aasta valimise vorm ja selle paigutus. */
@@ -47,7 +47,7 @@ h1 {
     background-color: rgba(0, 0, 0, 0.7);
     border: 2px solid white;
     border-radius: 6px;
-    font-family: times new roman, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 .year-picker {
@@ -102,20 +102,20 @@ h1 {
     background-color: rgba(0, 0, 0, 0.7);
     border: 2px solid white;
     border-radius: 6px;
-    font-family: times new roman, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 summary {
     cursor: pointer;
     list-style: none; /* Peidab brauseri vaikimisi noole. */
-    font-family: times new roman, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 h2 {
     color: lightgreen;;
     padding: 10px 15px;
     border-left: 5px solid lightgreen;
-    font-family: times new roman, sans-serif;
+    font-family: Arial, sans-serif;
     font-size: 1.17em;
     margin-block: 1em;
 }
@@ -141,7 +141,7 @@ h2 {
 ul {
     list-style-type: none; /* Peidab loendi vaikimisi täpid. */
     padding: 0;
-    font-family: times new roman, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 li {
@@ -154,7 +154,7 @@ li {
     padding: 10px 15px;
     margin: 5px 0;
     color: rgba(0, 0, 0);
-    font-family: times new roman, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 .holiday-column-headings {
@@ -166,7 +166,7 @@ li {
     padding: 10px 15px;
     color: lightgreen;
     font-weight: bold;
-    font-family: times new roman, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 .holiday-status {

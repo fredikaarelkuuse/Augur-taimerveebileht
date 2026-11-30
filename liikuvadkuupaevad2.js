@@ -1,4 +1,5 @@
 /* Autor on Rasmus Zirel */
+/* Kohandatud versioon liikuvadkkupaevad.js, et infolehel (kombed) vajalik info kuvada */
 /* Arvutab etteantud aasta lihavõttepüha kuupäeva */
 function getEasterDate(year) {
   const a = year % 19;

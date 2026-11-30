@@ -6,7 +6,7 @@ body {
     background-position: center;
     background-attachment: fixed; /* Taust püsib kerimisel paigal */
     color: white;
-    font-family: 'Times New Roman', Times, serif;
+    font-family: Arial, sans-serif;
     margin: 0;
     padding: 20px;
 }
@@ -18,7 +18,7 @@ header {
 }
 
 h1 { 
-    color: #4fff72 !important;
+    color: lightgreen !important;
     text-align: center;
     background-color: rgba(0, 0, 0, 0.7) !important; /* Sama tume taust mis kuude kastidel */
     padding: 15px;
@@ -88,7 +88,7 @@ details.kuu[open] {
 }
 
 .kuu h2 {
-    color: #4fff72;
+    color: lightgreen;
     background-color: rgba(0, 0, 0, 0.7);
     padding: 10px 15px;
     border-left: 5px solid lightgreen;
